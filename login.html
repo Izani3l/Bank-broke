@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Broke - Acceso</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-blob-1"></div>
+        <div class="login-blob-2"></div>
+        
+        <div class="glass-panel login-card fade-in">
+            <div class="login-logo">
+                <div class="logo-icon"><i class='bx bx-hive'></i></div>
+                <h2 id="form-title">Bank Broke</h2>
+            </div>
+            
+            <p id="form-subtitle" style="color:var(--text-secondary); margin-bottom: 2rem; text-align:center; font-size: 0.95rem;">
+                Acceso corporativo y privado. Ingresa tu usuario y PIN para acceder a tu panel.
+            </p>
+            
+            <div id="login-view">
+                <form class="login-form" id="login-form">
+                    <div class="input-group">
+                        <label>Identidad de Usuario</label>
+                        <div class="input-wrapper">
+                            <i class='bx bx-user'></i>
+                            <input type="text" id="log-username" placeholder="Ej. isaniel" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>PIN de Seguridad</label>
+                        <div class="input-wrapper">
+                            <i class='bx bx-dialpad'></i>
+                            <input type="password" id="log-pin" pattern="[0-9]*" inputmode="numeric" placeholder="••••" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="login-btn" id="btn-login">Entrar a la Bóveda</button>
+                </form>
+                
+                <p class="register-link" style="text-align:center; margin-top:2rem;">
+                    <i class='bx bx-lock-alt'></i> Creación de cuentas gestionada exclusivamente por el Administrador.
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6-5W-dHLWIFX2vvKCBMccbvjI75kvfMuvpKZ2r8z2QCpS6JqmqeHMGrrKHUMOi9xV/exec';
+        
+        localStorage.removeItem('bank_broke_user');
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const usuario = document.getElementById('log-username').value.trim().toLowerCase();
+            const pin = document.getElementById('log-pin').value.trim();
+            const btn = document.getElementById('btn-login');
+            
+            btn.innerHTML = `<i class='bx bx-loader-alt bx-spin'></i> Validando Integridad...`;
+            btn.style.opacity = '0.8';
+            
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'login', usuario, pin })
+                });
+                const result = await res.json();
+                
+                if(result.status === 'success') {
+                    localStorage.setItem('bank_broke_user', usuario);
+                    window.location.href = "index.html";
+                } else {
+                    alert('Acceso Denegado: Usuario o PIN incorrectos.');
+                }
+            } catch(error) {
+                alert('No se pudo establecer conexión con los servidores.');
+            }
+            btn.innerHTML = 'Entrar a la Bóveda';
+            btn.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

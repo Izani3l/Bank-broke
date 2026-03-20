@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Broke</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons (Icons) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <!-- CSS y JS -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class='bx bx-hive'></i></div>
+                <h2>Bank Broke</h2>
+                <i class='bx bx-menu toggle-btn' id="sidebar-toggle"></i>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active" data-target="view-dashboard">
+                    <a href="#">
+                        <i class='bx bx-grid-alt'></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+                <li data-target="view-cuentas">
+                    <a href="#">
+                        <i class='bx bx-wallet'></i>
+                        <span class="link-name">Mis Cuentas</span>
+                    </a>
+                </li>
+                <li data-target="view-grupos">
+                    <a href="#">
+                        <i class='bx bx-group'></i>
+                        <span class="link-name">Grupos de Ahorro</span>
+                    </a>
+                </li>
+                <li data-target="view-transferencias">
+                    <a href="#">
+                        <i class='bx bx-transfer'></i>
+                        <span class="link-name">Transferencias</span>
+                    </a>
+                </li>
+                <li data-target="view-estadisticas">
+                    <a href="#">
+                        <i class='bx bx-line-chart'></i>
+                        <span class="link-name">Estadísticas</span>
+                    </a>
+                </li>
+                <li data-target="view-configuracion">
+                    <a href="#">
+                        <i class='bx bx-cog'></i>
+                        <span class="link-name">Configuración</span>
+                    </a>
+                </li>
+                <li id="nav-admin" data-target="view-admin" style="display:none;">
+                    <a href="#">
+                        <i class='bx bx-shield-quarter'></i>
+                        <span class="link-name">Administración</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="logout-btn">
+                <a href="login.html">
+                    <i class='bx bx-log-out'></i>
+                    <span class="link-name">Cerrar Sesión</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Topbar (Header) -->
+            <header class="topbar">
+                <div class="greeting">
+                    <h1>Hola, <span class="accent-text">Usuario</span> 👋</h1>
+                    <p>Aquí tienes el resumen de tus finanzas hoy.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box glass-panel">
+                        <i class='bx bx-search'></i>
+                        <input type="text" placeholder="Buscar transacción...">
+                    </div>
+                    <button class="icon-btn glass-panel notification">
+                        <i class='bx bx-bell'></i>
+                        <span class="badge"></span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar" style="display:flex; align-items:center; justify-content:center; background:var(--bg-glass-hover); font-size:1.5rem;"><i class='bx bx-user'></i></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div id="view-dashboard" class="app-view active">
+                <section class="dashboard-grid">
+                
+                <!-- Balance & Cards Area -->
+                <div class="column-left">
+                    <!-- Total Balance -->
+                    <div class="card balance-card gradient-primary">
+                        <div class="card-header">
+                            <span>Balance Total</span>
+                            <i class='bx bx-dots-horizontal-rounded'></i>
+                        </div>
+                        <h2 class="balance-amount animate-number" data-target="0.00">$0.00</h2>
+                        <div class="balance-footer">
+                            <div class="change positive" style="background: rgba(255,255,255,0.05); color: var(--text-secondary);">
+                                <i class='bx bx-minus'></i>
+                                <span>0.0% este mes</span>
+                            </div>
+                            <div class="card-chip">**** 0000</div>
+                        </div>
+                        <!-- Background decoration -->
+                        <div class="blob blob-1"></div>
+                        <div class="blob blob-2"></div>
+                    </div>
+
+                    <!-- Joint Savings Area (Ahorro en conjunto) -->
+                    <!-- Joint Savings Area (Ahorro en conjunto) -->
+                    <h3 class="section-title"><i class='bx bx-target-lock' style="color:var(--info);"></i> Progreso de Metas Activas</h3>
+                    <div id="dashboard-goals-container" style="display: flex; flex-direction: column; gap: 1rem; margin-top:0.5rem; margin-bottom: 2rem;">
+                        <div class="empty-state">
+                            <i class='bx bx-loader-alt bx-spin'></i>
+                            <p>Buscando Progreso...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar Area (Transactions) -->
+                <div class="column-right">
+                    
+                    <!-- Quick Actions -->
+                    <div class="card glass-panel quick-actions" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.5rem;">
+                        <div class="action-btn" data-type="gasto">
+                            <div class="icon-wrap" style="background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2);"><i class='bx bx-trending-down'></i></div>
+                            <span style="font-size:0.75rem;">Gasto</span>
+                        </div>
+                        <div class="action-btn" data-type="ingreso">
+                            <div class="icon-wrap receive"><i class='bx bx-trending-up'></i></div>
+                            <span style="font-size:0.75rem;">Ingreso</span>
+                        </div>
+                        <div class="action-btn" data-type="transaccion">
+                            <div class="icon-wrap send"><i class='bx bx-transfer'></i></div>
+                            <span style="font-size:0.75rem;">Enviar</span>
+                        </div>
+                        <div id="btn-open-aporte-modal" class="action-btn custom-btn" style="cursor:pointer; display:flex; flex-direction:column; align-items:center;">
+                            <div class="icon-wrap" style="background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2);"><i class='bx bx-coin-stack'></i></div>
+                            <span style="font-size:0.75rem;">Aportar</span>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="card glass-panel recent-transactions">
+                        <div class="section-header">
+                            <h3>Actividad Reciente</h3>
+                            <a href="#" class="view-all">Ver todo</a>
+                        </div>
+                        
+                        <div class="transaction-list">
+                            <div class="empty-state">
+                                <i class='bx bx-receipt'></i>
+                                <p>No hay transacciones recientes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> <!-- /Right Column -->
+            </section>
+            </div> <!-- /view-dashboard -->
+
+            <!-- VISTA: MIS CUENTAS -->
+            <div id="view-cuentas" class="app-view" style="display:none;">
+                <div class="section-header" style="margin-top:2rem;">
+                    <h2>Mis Tarjetas</h2>
+                    <button class="btn secondary" id="btn-open-card-modal" style="padding:0.75rem 1rem; border-radius:var(--border-radius-sm); border:1px solid var(--border-glass); background:var(--bg-glass); color: white; cursor:pointer;"><i class='bx bx-plus'></i> Añadir Tarjeta</button>
+                </div>
+                <div id="cards-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class='bx bx-credit-card'></i>
+                        <p>Cargando tarjetas...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: GRUPOS DE AHORRO -->
+            <div id="view-grupos" class="app-view" style="display:none;">
+                <div class="section-header" style="margin-top:2rem;">
+                    <h2>Ahorro Conjunto y Metas</h2>
+                    <button id="btn-open-goal-modal" class="btn secondary" style="padding:0.75rem 1rem; border-radius:var(--border-radius-sm); border:1px solid var(--border-glass); background:var(--accent-gradient); color: white; cursor:pointer;"><i class='bx bx-group'></i> Nueva Meta Conjunta</button>
+                </div>
+                <div id="metas-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class='bx bx-loader-alt bx-spin'></i>
+                        <p>Cargando metas de la base de datos...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: TRANSFERENCIAS -->
+            <div id="view-transferencias" class="app-view" style="display:none;">
+                <h3 class="section-title">Transferencias a Terceros</h3>
+                <div class="empty-state">
+                    <i class='bx bx-transfer-alt'></i>
+                    <p>Próximamente: Envía dinero directamente a contactos guardados o cuentas locales.</p>
+                </div>
+            </div>
+
+            <!-- VISTA: ESTADÍSTICAS -->
+            <div id="view-estadisticas" class="app-view" style="display:none;">
+                <h3 class="section-title">Gráficos de Comportamiento</h3>
+                <div class="empty-state">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <p>Próximamente: Interfaz de Inteligencia Comercial con gráficas generadas automáticamente de tus gastos diarios.</p>
+                </div>
+            </div>
+
+            <!-- VISTA: CONFIGURACIÓN -->
+            <div id="view-configuracion" class="app-view" style="display:none;">
+                <h3 class="section-title">Ajustes Generales</h3>
+                <div class="empty-state">
+                    <i class='bx bx-cog'></i>
+                    <p>Módulo de configuración del perfil y preferencias de seguridad en progreso.</p>
+                </div>
+            </div>
+
+            <!-- VISTA: ADMINISTRACIÓN -->
+            <div id="view-admin" class="app-view" style="display:none;">
+                <div class="section-header" style="margin-top:2rem;">
+                    <h2>Gestión de Usuarios</h2>
+                    <button class="btn primary" id="btn-open-user-modal" style="padding:0.75rem 1rem; border-radius:var(--border-radius-sm); border:1px solid var(--border-glass); background:var(--accent-gradient); color: white; cursor:pointer;"><i class='bx bx-user-plus'></i> Nuevo Usuario</button>
+                </div>
+                
+                <div id="users-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class='bx bx-group'></i>
+                        <p>Cargando red de usuarios...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="tx-modal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <h3>Nueva Transacción</h3>
+            <div class="input-group">
+                <label>Concepto</label>
+                <input type="text" id="tx-concepto" placeholder="Ej. Supermercado o Nómina" />
+            </div>
+            <div class="input-group">
+                <label>Monto</label>
+                <input type="number" id="tx-monto" placeholder="Ej. 150.00" step="0.01" />
+            </div>
+            <div class="input-group">
+                <label>Origen (Tarjeta)</label>
+                <select id="tx-tarjeta">
+                    <option value="Efectivo">Efectivo / Ninguna</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Tipo de Operación</label>
+                <select id="tx-tipo">
+                    <option value="gasto">Gasto (Salida)</option>
+                    <option value="ingreso">Ingreso (Entrada)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-cancelar" class="btn secondary">Cancelar</button>
+                <button id="btn-guardar" class="btn primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+    <!-- Add User Modal (Admin only) -->
+    <div id="admin-user-modal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <h3>Registrar Nuevo Usuario</h3>
+            <div class="input-group" style="margin-top: 1rem;">
+                <label>Nombre de Usuario</label>
+                <input type="text" id="admin-new-user" placeholder="Ej. jperez123" />
+            </div>
+            <div class="input-group">
+                <label>PIN Provisorio</label>
+                <input type="password" id="admin-new-pin" pattern="[0-9]*" inputmode="numeric" placeholder="1234" />
+            </div>
+            <div class="modal-actions">
+                <button id="btn-cancelar-user" class="btn secondary">Cancelar</button>
+                <button id="btn-guardar-user" class="btn primary">Alta en Sistema</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Card Modal -->
+    <div id="card-modal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <h3>Añadir Nueva Tarjeta</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.4;">Solo ingresa un nombre para identificar tu tarjeta. Los nombres deben ser únicos para ti.</p>
+            <div class="input-group" style="margin-top: 1rem;">
+                <label>Nombre de la Tarjeta</label>
+                <input type="text" id="card-name" placeholder="Ej. Tarjeta Débito Principal" maxlength="30" />
+            </div>
+            <div class="modal-actions">
+                <button id="btn-cancelar-card" class="btn secondary">Cancelar</button>
+                <button id="btn-guardar-card" class="btn primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div id="goal-modal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <h3>Nueva Meta de Ahorro Conjunta</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.4;">Establece un hito financiero, elige a tu equipo, y calcularemos la aportación mensual equivalente de forma automática.</p>
+            
+            <div class="input-group" style="margin-top: 1rem;">
+                <label>Nombre del Plan</label>
+                <input type="text" id="goal-name" placeholder="Ej. Viaje Familiar, Auto Nuevo" maxlength="40" />
+            </div>
+            
+            <div style="display:flex; gap:1rem;">
+                <div class="input-group" style="flex:2;">
+                    <label>Dinero Total Necesario ($)</label>
+                    <input type="number" id="goal-amount" placeholder="1000.00" step="0.01" />
+                </div>
+                <div class="input-group" style="flex:1;">
+                    <label>Límite (Meses)</label>
+                    <input type="number" id="goal-months" placeholder="12" />
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>Selecciona tu Equipo Financiero</label>
+                <div id="goal-participants" style="background: rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.05); padding: 0.8rem; border-radius: var(--border-radius-sm); max-height: 120px; overflow-y: auto;">
+                    <!-- Checkboxes generados desde app.js -->
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem; background: rgba(59, 130, 246, 0.08); padding: 0.8rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(59, 130, 246, 0.2);">
+                <p id="goal-estimation" style="font-size:0.85rem; color:var(--text-tertiary); text-align:center;"><i class='bx bx-info-circle'></i> Rellena el monto, los plazos y escoge al equipo para calcular.</p>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-cancelar-goal" class="btn secondary">Descartar</button>
+                <button id="btn-guardar-goal" class="btn primary">Lanzar Proyecto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aporte Modal -->
+    <div id="aporte-modal" class="modal-overlay">
+        <div class="modal glass-panel">
+            <h3>Realizar Aporte a Meta</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.4;">Envía dinero líquido de tu cuenta hacia una de las metas conjuntas.</p>
+            
+            <div class="input-group" style="margin-top: 1rem;">
+                <label>Selecciona la Meta</label>
+                <select id="aporte-meta-combo">
+                    <option value="">Cargando metas...</option>
+                </select>
+            </div>
+            
+            <div style="display:flex; gap:1rem;">
+                <div class="input-group" style="flex:1;">
+                    <label>Monto a Inyectar ($)</label>
+                    <input type="number" id="aporte-monto" placeholder="50.00" step="0.01" />
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>Origen de los Fondos (Tu Tarjeta)</label>
+                <select id="aporte-tarjeta">
+                    <option value="Efectivo">Efectivo / Saldo General</option>
+                </select>
+            </div>
+            
+            <div class="modal-actions">
+                <button id="btn-cancelar-aporte" class="btn secondary">Cancelar</button>
+                <button id="btn-guardar-aporte" class="btn primary">Transferir Fondos</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
